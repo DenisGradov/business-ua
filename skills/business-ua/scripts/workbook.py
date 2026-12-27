@@ -1,6 +1,6 @@
 """Створює робочу Excel-книгу ФОП на рік. Потрібен openpyxl.
 
-  python workbook.py --year 2027 --profile fop/profile.json --out fop/fop-2027.xlsx
+  python workbook.py --year 2027 --profile business/fop/profile.json --out business/fop/fop-2027.xlsx
 
 Наявний файл не перезаписується: у ньому ваш облік.
 """

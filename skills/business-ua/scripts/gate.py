@@ -1,9 +1,9 @@
 """Контрольні ворота: без свіжої звірки з джерелом відповідальна дія не дозволяється.
 
-  python gate.py check  --action pay --tax esv --subject "ЄСВ 4 кв. 2026" --year 2026 --log fop/verifications.json
+  python gate.py check  --action pay --tax esv --subject "ЄСВ 4 кв. 2026" --year 2026 --log business/fop/verifications.json
   python gate.py record --key amount --year 2026 --subject "ЄСВ 4 кв. 2026" --value 5707.02 \\
-         --url https://cabinet.tax.gov.ua --note "підтвердив користувач" --log fop/verifications.json
-  python gate.py approve --action pay --tax esv --subject "ЄСВ 4 кв. 2026" --year 2026 --log fop/verifications.json
+         --url https://cabinet.tax.gov.ua --note "підтвердив користувач" --log business/fop/verifications.json
+  python gate.py approve --action pay --tax esv --subject "ЄСВ 4 кв. 2026" --year 2026 --log business/fop/verifications.json
   python gate.py list
 
 --subject має бути однаковим у всіх командах про одну справу. У record його можна вказати кілька разів.
@@ -221,7 +221,7 @@ def main(argv=None, today=None) -> int:
         s.add_argument("--tax", choices=list(TAXES), help="обов'язково для pay і report")
         s.add_argument("--subject", required=True)
         s.add_argument("--year", type=int, required=True, help="рік, ЗА який платимо чи звітуємо")
-        s.add_argument("--log", type=Path, default=Path("fop/verifications.json"))
+        s.add_argument("--log", type=Path, default=Path("business/fop/verifications.json"))
     r = sub.add_parser("record")
     r.add_argument("--key", required=True, choices=list(KEYS))
     r.add_argument("--year", type=int, required=True)
@@ -230,7 +230,7 @@ def main(argv=None, today=None) -> int:
     r.add_argument("--url", required=True, help="адреса сторінки або local:<файл> для власних даних")
     r.add_argument("--result", choices=["confirmed", "changed", "unclear"], default="confirmed")
     r.add_argument("--note", default="")
-    r.add_argument("--log", type=Path, default=Path("fop/verifications.json"))
+    r.add_argument("--log", type=Path, default=Path("business/fop/verifications.json"))
     a = ap.parse_args(argv)
 
     try:

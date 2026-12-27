@@ -7,7 +7,7 @@
   python fop.py compare  --year 2027 --income 1200000 --expenses 300000 [--group2-ok]
   python fop.py payroll  --year 2027 --gross 20000
   python fop.py penalty  --debt 6300.36 --days 45
-  python fop.py calendar --year 2027 --profile fop/profile.json [--ics fop/calendar.ics]
+  python fop.py calendar --year 2027 --profile business/fop/profile.json [--ics business/fop/calendar.ics]
 """
 from __future__ import annotations
 
