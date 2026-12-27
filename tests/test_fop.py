@@ -419,6 +419,9 @@ def test_home_migrate_keeps_originals_and_conflicts(clean_home):
     assert r["copied"] == ["profile.json"] and r["conflicts_not_copied"] == ["book.xlsx"]
     assert (old / "profile.json").exists() and (data / "fop" / "book.xlsx").read_bytes() == b"other"
     assert home.cmd_migrate(old, data, "fop")["already_same"] == ["profile.json"]
+    assert home.resolve(clean_home / "proj")["project_legacy_fop_copied"] is False
+    (data / "fop" / "book.xlsx").write_bytes(b"abc")
+    assert home.resolve(clean_home / "proj")["project_legacy_fop_copied"] is True
     with pytest.raises(SystemExit):
         home.cmd_migrate(data / "fop", data)
 

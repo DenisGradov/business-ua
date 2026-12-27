@@ -94,6 +94,16 @@ def cloud_candidates() -> list[str]:
     return found
 
 
+def _all_copied(src: Path, dst: Path) -> bool:
+    """Чи всі файли старої теки вже є в теці даних (за назвою й розміром; швидка перевірка без хешів)."""
+    try:
+        files = [f for f in src.rglob("*") if f.is_file() and "__pycache__" not in f.parts]
+        return bool(files) and all((dst / f.relative_to(src)).is_file()
+                                   and (dst / f.relative_to(src)).stat().st_size == f.stat().st_size for f in files)
+    except OSError:
+        return False
+
+
 def resolve(project: Path | None = None) -> dict:
     """Порядок: змінна середовища → ./business із позначкою .local → вказівник → ще не налаштовано."""
     project = (project or Path.cwd()).resolve()
@@ -118,6 +128,8 @@ def resolve(project: Path | None = None) -> dict:
         if not info["exists"]:
             info["warning"] = ("Теки даних немає за цим шляхом. Можливо, хмарний диск не підключено або не синхронізовано. "
                                "Не створюй нову порожню: спершу запитай користувача.")
+        if info["project_legacy_fop"] and info["exists"]:
+            info["project_legacy_fop_copied"] = _all_copied(Path(info["project_legacy_fop"]), d / "fop")
         if info["source"] == "config" and info["project_business"] and Path(info["project_business"]) != d:
             info["note"] = ("У проєкті є власна тека business/. Запитай користувача: працювати зі спільною текою даних, "
                             "перенести ці дані в неї (migrate) чи лишити проєкт окремо (use-project).")
