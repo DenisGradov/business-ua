@@ -47,10 +47,11 @@
       "effective_from": "2027-01-01",
       "min_wage": "9546",
       "subsistence_able_bodied": "3691",
-      "evidence": "official_site_news",
-      "evidence_note": "Номер і дату закону прочитано на zakon.rada.gov.ua. МЗП і прожитковий мінімум прочитано в повідомленні департаменту фінансів Івано-Франківської ОДА від 10.12.2026 і збігаються з профільними виданнями. Сам текст закону (вкладений PDF на сайті Ради) не прочитано.",
+      "evidence": "law_text",
+      "evidence_note": "Прочитано текст закону (PDF із сайту Ради, 49 сторінок без додатків) 27.12.2026: ст. 6 прожитковий мінімум, ст. 7 МЗП, ст. 46 максимальна база ЄСВ 20 МЗП, п. 1 і 3 Прикінцевих положень: чинність і зупинення норм про ЄСВ. Дата підписання 23.12.2026: зі ЗМІ, у PDF її немає.",
       "sources": [
         "https://zakon.rada.gov.ua/laws/show/5119-20",
+        "https://zakon.rada.gov.ua/laws/file/text/143/f559450n6.pdf",
         "https://www.if.gov.ua/news/verkhovna-rada-ukhvalyla-derzhbiudzhet-2027-kliuchovi-pokaznyky-ta-holovni-aspekty",
         "https://bip.net.ua/news/yesv-yedinij-podatok-i-vz-dlya/",
         "https://avs.ua/articles/derzhbyudzhet-2027-u-czifrah-zarplata-podatki-ye-sv-shtrafi-ta-inshi-pokazniki"
