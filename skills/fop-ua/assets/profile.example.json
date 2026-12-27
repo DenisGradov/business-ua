@@ -1,0 +1,24 @@
+{
+  "registered_on": "2025-03-10",
+  "periods": [
+    {
+      "from": "2025-03-10",
+      "system": "single",
+      "group": 3,
+      "vat": false,
+      "ep_monthly": null
+    }
+  ],
+  "vat_period": "month",
+  "employees": 0,
+  "pays_individuals": false,
+  "esv_exempt": false,
+  "esv_exempt_reason": "",
+  "community": "Приклад: Львівська МТГ",
+  "kveds_in_edr": [
+    "62.01"
+  ],
+  "kveds_in_ep_registry": [
+    "62.01"
+  ]
+}

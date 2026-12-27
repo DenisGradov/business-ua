@@ -1,0 +1,10 @@
+# дані користувача: ніколи не публікувати
+fop/
+profile.json
+verifications.json
+*.xlsx
+*.ics
+
+__pycache__/
+.pytest_cache/
+*.pyc

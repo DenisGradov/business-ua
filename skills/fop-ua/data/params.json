@@ -1,0 +1,92 @@
+{
+  "_readme": "Єдине джерело чисел для скриптів. Це БАЗОВИЙ знімок, а не доказ актуальності: перед відповідальною дією кожне число треба звірити заново (scripts/gate.py). Новий рік додавати лише тоді, коли закон про бюджет підписано. Правила (rules) записано окремо для кожного року: зміна ставки з нового року не повинна змінювати розрахунок за старий.",
+  "snapshot_date": "2026-12-27",
+  "years": {
+    "2026": {
+      "status": "in_force",
+      "law": "Закон про Державний бюджет України на 2026 рік",
+      "min_wage": "8647",
+      "subsistence_able_bodied": "3328",
+      "evidence": "professional_media",
+      "sources": [
+        "https://rv.tax.gov.ua/data/material/000/840/976506/Podatkov_Zm_ni_2026_klyuchov_pokazniki_1_.pdf",
+        "https://bip.net.ua/news/yesv-yedinij-podatok-i-vz-dlya/"
+      ],
+      "rules": {
+        "ep1_max_share_of_subsistence": "0.10",
+        "ep2_max_share_of_min_wage": "0.20",
+        "ep3_rate_no_vat": "0.05",
+        "ep3_rate_vat": "0.03",
+        "ep_excess_rate": "0.15",
+        "vz_fixed_share_of_min_wage": "0.10",
+        "vz3_rate": "0.01",
+        "vz_general_rate": "0.05",
+        "vz_salary_rate": "0.05",
+        "pdfo_rate": "0.18",
+        "esv_rate": "0.22",
+        "esv_max_base_in_min_wages": 20,
+        "limit_min_wages": {
+          "1": 167,
+          "2": 834,
+          "3": 1167
+        },
+        "max_employees": {
+          "1": 0,
+          "2": 10,
+          "3": null
+        },
+        "vat_threshold": "1000000",
+        "tax_debt_threshold": "3060",
+        "disability_quota_min_staff": 8
+      }
+    },
+    "2027": {
+      "status": "signed",
+      "law": "Закон від 10.12.2026 № 5119-IX «Про Державний бюджет України на 2027 рік»",
+      "signed_on": "2026-12-23",
+      "effective_from": "2027-01-01",
+      "min_wage": "9546",
+      "subsistence_able_bodied": "3691",
+      "evidence": "official_site_news",
+      "evidence_note": "Номер і дату закону прочитано на zakon.rada.gov.ua. МЗП і прожитковий мінімум прочитано в повідомленні департаменту фінансів Івано-Франківської ОДА від 10.12.2026 і збігаються з профільними виданнями. Сам текст закону (вкладений PDF на сайті Ради) не прочитано.",
+      "sources": [
+        "https://zakon.rada.gov.ua/laws/show/5119-20",
+        "https://www.if.gov.ua/news/verkhovna-rada-ukhvalyla-derzhbiudzhet-2027-kliuchovi-pokaznyky-ta-holovni-aspekty",
+        "https://bip.net.ua/news/yesv-yedinij-podatok-i-vz-dlya/",
+        "https://avs.ua/articles/derzhbyudzhet-2027-u-czifrah-zarplata-podatki-ye-sv-shtrafi-ta-inshi-pokazniki"
+      ],
+      "rules": {
+        "ep1_max_share_of_subsistence": "0.10",
+        "ep2_max_share_of_min_wage": "0.20",
+        "ep3_rate_no_vat": "0.05",
+        "ep3_rate_vat": "0.03",
+        "ep_excess_rate": "0.15",
+        "vz_fixed_share_of_min_wage": "0.10",
+        "vz3_rate": "0.01",
+        "vz_general_rate": "0.05",
+        "vz_salary_rate": "0.05",
+        "pdfo_rate": "0.18",
+        "esv_rate": "0.22",
+        "esv_max_base_in_min_wages": 20,
+        "limit_min_wages": {
+          "1": 167,
+          "2": 834,
+          "3": 1167
+        },
+        "max_employees": {
+          "1": 0,
+          "2": 10,
+          "3": null
+        },
+        "vat_threshold": "1000000",
+        "tax_debt_threshold": "3060",
+        "disability_quota_min_staff": 8
+      }
+    }
+  },
+  "rule_sources": {
+    "ПКУ (редакція 13.12.2026)": "https://zakon.rada.gov.ua/laws/show/2755-17",
+    "Закон 2464-VI про ЄСВ": "https://zakon.rada.gov.ua/laws/show/2464-17",
+    "Закон 265/95-ВР про РРО": "https://zakon.rada.gov.ua/laws/show/265/95-%D0%B2%D1%80"
+  }
+}
