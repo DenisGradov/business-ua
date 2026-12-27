@@ -52,13 +52,13 @@ def _fold(line: str) -> str:
 
 def ics(items: list) -> str:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//skill-for-fop//UA", "CALSCALE:GREGORIAN"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//business-ua//UA", "CALSCALE:GREGORIAN"]
     for d in items:
         day = date.fromisoformat(d.safe)
         desc = f"Гранична дата за нормою: {d.legal}. Підстава: {d.basis}. Перед дією звірити суму, реквізити й норму."
         if d.amount:
             desc += f" Орієнтовна сума: {d.amount} грн."
-        lines += ["BEGIN:VEVENT", f"UID:{hashlib.sha256((d.title + d.period).encode()).hexdigest()[:24]}@skill-for-fop", f"DTSTAMP:{stamp}",
+        lines += ["BEGIN:VEVENT", f"UID:{hashlib.sha256((d.title + d.period).encode()).hexdigest()[:24]}@business-ua", f"DTSTAMP:{stamp}",
                   f"DTSTART;VALUE=DATE:{day:%Y%m%d}", f"DTEND;VALUE=DATE:{day + timedelta(1):%Y%m%d}",
                   _fold("SUMMARY:" + _esc(f"ФОП, {d.kind}: {d.title} ({d.period})")), _fold("DESCRIPTION:" + _esc(desc))]
         for trig in ("-P7D", "-P1D"):
