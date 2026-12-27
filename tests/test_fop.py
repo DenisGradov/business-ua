@@ -351,3 +351,80 @@ def test_workbook_never_overwrites(tmp_path):
     assert workbook.main(args) == 0
     before = out.read_bytes()
     assert workbook.main(args) == 1 and out.read_bytes() == before
+
+
+# ---------- тека даних: одна на всі проєкти
+import home  # noqa: E402
+
+
+@pytest.fixture
+def clean_home(tmp_path, monkeypatch):
+    monkeypatch.setenv("BUSINESS_UA_CONFIG", str(tmp_path / "cfg" / "config.json"))
+    monkeypatch.delenv("BUSINESS_UA_DATA", raising=False)
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    monkeypatch.chdir(proj)
+    return tmp_path
+
+
+def test_home_not_configured(clean_home):
+    r = home.resolve()
+    assert r["data_dir"] is None and r["source"] == "none" and "suggest_default" in r
+    assert home.data_file("fop/profile.json") == Path("business") / "fop/profile.json"
+
+
+def test_home_set_and_shared_between_projects(clean_home):
+    data = clean_home / "Диск" / "business-ua"
+    r = home.cmd_set(data)
+    assert r["state"] == "створено нову теку" and (data / home.NOTE).exists()
+    other = clean_home / "other"
+    other.mkdir()
+    for proj in (clean_home / "proj", other):
+        got = home.resolve(proj)
+        assert got["source"] == "config" and Path(got["data_dir"]) == data and got["exists"]
+    assert home.cmd_set(data)["state"] == "знайдено наявні дані, нічого не змінено"
+    assert home.data_file("fop/x.json") == data / "fop/x.json"
+
+
+def test_home_missing_folder_warns(clean_home):
+    data = clean_home / "drive" / "business-ua"
+    home.cmd_set(data)
+    (data / home.NOTE).unlink()
+    data.rmdir()
+    r = home.resolve()
+    assert r["exists"] is False and "warning" in r
+
+
+def test_home_project_override_and_note(clean_home):
+    data = clean_home / "data"
+    home.cmd_set(data)
+    proj = clean_home / "proj"
+    (proj / "business").mkdir()
+    assert "note" in home.resolve(proj)
+    home.cmd_use_project(proj)
+    r = home.resolve(proj)
+    assert r["source"] == "project" and Path(r["data_dir"]) == proj / "business"
+
+
+def test_home_migrate_keeps_originals_and_conflicts(clean_home):
+    data = clean_home / "data"
+    home.cmd_set(data)
+    old = clean_home / "proj" / "fop"
+    old.mkdir()
+    (old / "profile.json").write_text("{}", encoding="utf-8")
+    (old / "book.xlsx").write_bytes(b"abc")
+    (data / "fop").mkdir()
+    (data / "fop" / "book.xlsx").write_bytes(b"other")
+    r = home.cmd_migrate(old, data, "fop")
+    assert r["copied"] == ["profile.json"] and r["conflicts_not_copied"] == ["book.xlsx"]
+    assert (old / "profile.json").exists() and (data / "fop" / "book.xlsx").read_bytes() == b"other"
+    assert home.cmd_migrate(old, data, "fop")["already_same"] == ["profile.json"]
+    with pytest.raises(SystemExit):
+        home.cmd_migrate(data / "fop", data)
+
+
+def test_gate_log_goes_to_data_dir(clean_home, capsys):
+    data = clean_home / "data"
+    home.cmd_set(data)
+    code = gate.main(["record", "--key", "budget", "--year", "2027", "--subject", "x", "--value", "mzp=9546;pm=3691", "--url", "https://zakon.rada.gov.ua/x"])
+    assert code == 0 and (data / "fop" / "verifications.json").exists()

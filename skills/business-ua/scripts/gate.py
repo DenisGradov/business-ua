@@ -221,7 +221,7 @@ def main(argv=None, today=None) -> int:
         s.add_argument("--tax", choices=list(TAXES), help="обов'язково для pay і report")
         s.add_argument("--subject", required=True)
         s.add_argument("--year", type=int, required=True, help="рік, ЗА який платимо чи звітуємо")
-        s.add_argument("--log", type=Path, default=Path("business/fop/verifications.json"))
+        s.add_argument("--log", type=Path, default=None, help="за замовчуванням fop/verifications.json у теці даних (home.py)")
     r = sub.add_parser("record")
     r.add_argument("--key", required=True, choices=list(KEYS))
     r.add_argument("--year", type=int, required=True)
@@ -230,8 +230,11 @@ def main(argv=None, today=None) -> int:
     r.add_argument("--url", required=True, help="адреса сторінки або local:<файл> для власних даних")
     r.add_argument("--result", choices=["confirmed", "changed", "unclear"], default="confirmed")
     r.add_argument("--note", default="")
-    r.add_argument("--log", type=Path, default=Path("business/fop/verifications.json"))
+    r.add_argument("--log", type=Path, default=None, help="за замовчуванням fop/verifications.json у теці даних (home.py)")
     a = ap.parse_args(argv)
+    if a.cmd != "list" and a.log is None:
+        import home
+        a.log = home.data_file("fop/verifications.json")
 
     try:
         if a.cmd == "list":
